@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 1 — Inspect Windows and WSL |
+| **Active step** | Step 2 — Install Ubuntu 24.04 LTS |
 | **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | Run the PowerShell inspection commands in [docs/assignment-01.md](docs/assignment-01.md) and paste the full output in chat |
+| **Next action** | After answering Step 1 checkpoint, run `wsl --install -d Ubuntu-24.04` (with approval), create Linux user, paste verification outputs |
 
 ---
 
@@ -29,14 +29,27 @@
 
 | Step | Topic | Status |
 |------|-------|--------|
-| 1 | Inspect Windows and WSL configuration | `needs_output` |
-| 2 | Install Ubuntu 24.04 LTS | `not_started` |
+| 1 | Inspect Windows and WSL configuration | `completed` |
+| 2 | Install Ubuntu 24.04 LTS | `needs_output` |
 | 3 | Essential Linux commands | `not_started` |
 | 4 | Prepare Ubuntu for Docker Engine | `not_started` |
 | 5 | Install Docker Engine | `not_started` |
 | 6 | Verify Docker service and version | `not_started` |
 | 7 | Run first Hello World container | `not_started` |
 | 8 | Checkpoint quiz | `not_started` |
+
+### Step 1 findings (verified)
+
+| Check | Result |
+|-------|--------|
+| WSL version | 2.6.3.0 |
+| Kernel | 6.6.87.2-1 |
+| Default WSL version | 2 |
+| WSL1 | Not supported on this machine config (OK — we use WSL 2) |
+| Installed distros | **None** |
+| Ubuntu-24.04 online | Available |
+| Windows build (from `wsl --version`) | 10.0.26200.9974 (Windows 11 family) |
+| `systeminfo` filtered | Empty — Japanese locale labels do not match English `findstr` strings |
 
 ### Topics covered in Assignment 01
 
@@ -52,11 +65,11 @@
 
 | Command | Where | Purpose | Status |
 |---------|-------|---------|--------|
-| `wsl --version` | PowerShell | Show WSL client/kernel versions | pending practice |
-| `wsl --status` | PowerShell | Default distro and WSL version | pending practice |
-| `wsl --list --verbose` | PowerShell | Installed distros and state | pending practice |
-| `wsl --list --online` | PowerShell | Distros available to install | pending practice |
-| `systeminfo` (filtered) | PowerShell | Confirm Windows OS identity | pending practice |
+| `wsl --version` | PowerShell | Show WSL client/kernel versions | practiced |
+| `wsl --status` | PowerShell | Default distro and WSL version | practiced |
+| `wsl --list --verbose` (`wsl -l -v`) | PowerShell | Installed distros and state | practiced |
+| `wsl --list --online` | PowerShell | Distros available to install | practiced |
+| `systeminfo` (English findstr) | PowerShell | Confirm Windows OS identity | practiced — failed on JA locale; use `wsl --version` Windows line or Japanese `systeminfo` labels |
 
 *(More commands added as each step is completed.)*
 
@@ -66,7 +79,7 @@
 
 | Lab | Description | Result |
 |-----|-------------|--------|
-| — | None yet | — |
+| A01-S1 | Inspect WSL / Windows (no installs) | Success — clean slate, Ubuntu-24.04 available |
 
 ---
 
@@ -74,7 +87,7 @@
 
 | Error / symptom | Root cause | Fix | Lesson |
 |-----------------|------------|-----|--------|
-| — | — | — | — |
+| `systeminfo \| findstr /B /C:"OS Name" ...` returned blank | Windows UI language is Japanese; `systeminfo` labels are not English (`OS Name`, etc.) | Use `wsl --version` Windows line, or filter Japanese strings / run `systeminfo` unfiltered | Always account for locale when scraping command output |
 
 ---
 
@@ -104,6 +117,6 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 1 only.**
+**Assignment 01, Step 2 — Install Ubuntu 24.04 LTS.**
 
-Do not install Ubuntu or Docker until Step 1 output is reviewed and Step 2 is unlocked in chat.
+Do not install Docker until Steps 2–3 are verified and Step 4 is unlocked in chat.
