@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 2 — Install Ubuntu 24.04 LTS |
+| **Active step** | Step 3 — Essential Linux commands |
 | **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | After answering Step 1 checkpoint, run `wsl --install -d Ubuntu-24.04` (with approval), create Linux user, paste verification outputs |
+| **Next action** | From Ubuntu home (`cd ~`), run the Step 3 command block and paste full output |
 
 ---
 
@@ -30,8 +30,8 @@
 | Step | Topic | Status |
 |------|-------|--------|
 | 1 | Inspect Windows and WSL configuration | `completed` |
-| 2 | Install Ubuntu 24.04 LTS | `needs_output` |
-| 3 | Essential Linux commands | `not_started` |
+| 2 | Install Ubuntu 24.04 LTS | `completed` |
+| 3 | Essential Linux commands | `needs_output` |
 | 4 | Prepare Ubuntu for Docker Engine | `not_started` |
 | 5 | Install Docker Engine | `not_started` |
 | 6 | Verify Docker service and version | `not_started` |
@@ -46,10 +46,21 @@
 | Kernel | 6.6.87.2-1 |
 | Default WSL version | 2 |
 | WSL1 | Not supported on this machine config (OK — we use WSL 2) |
-| Installed distros | **None** |
+| Installed distros | **None** (at time of Step 1) |
 | Ubuntu-24.04 online | Available |
 | Windows build (from `wsl --version`) | 10.0.26200.9974 (Windows 11 family) |
 | `systeminfo` filtered | Empty — Japanese locale labels do not match English `findstr` strings |
+
+### Step 2 findings (verified)
+
+| Check | Result |
+|-------|--------|
+| Distro | Ubuntu 24.04.5 LTS (`noble`) |
+| Kernel | `6.6.87.2-microsoft-standard-WSL2` |
+| Linux user | `shrestha` (non-root) |
+| Hostname | `ASUSvivo17` |
+| First shell cwd | `/mnt/c/WINDOWS/System32` (Windows mount — not Linux home) |
+| Reboot required | No (install completed in-session) |
 
 ### Topics covered in Assignment 01
 
@@ -69,7 +80,12 @@
 | `wsl --status` | PowerShell | Default distro and WSL version | practiced |
 | `wsl --list --verbose` (`wsl -l -v`) | PowerShell | Installed distros and state | practiced |
 | `wsl --list --online` | PowerShell | Distros available to install | practiced |
-| `systeminfo` (English findstr) | PowerShell | Confirm Windows OS identity | practiced — failed on JA locale; use `wsl --version` Windows line or Japanese `systeminfo` labels |
+| `systeminfo` (English findstr) | PowerShell | Confirm Windows OS identity | practiced — failed on JA locale |
+| `wsl --install -d Ubuntu-24.04` | PowerShell | Install Ubuntu 24.04 | practiced |
+| `wsl -d Ubuntu-24.04` | PowerShell | Launch Ubuntu | practiced |
+| `cat /etc/os-release` | Ubuntu | Show distro identity | practiced |
+| `uname -a` | Ubuntu | Kernel / arch | practiced |
+| `whoami` / `pwd` | Ubuntu | Current user / directory | practiced |
 
 *(More commands added as each step is completed.)*
 
@@ -80,6 +96,7 @@
 | Lab | Description | Result |
 |-----|-------------|--------|
 | A01-S1 | Inspect WSL / Windows (no installs) | Success — clean slate, Ubuntu-24.04 available |
+| A01-S2 | Install Ubuntu 24.04 LTS + verify | Success — user `shrestha`, noble 24.04.5 |
 
 ---
 
@@ -87,7 +104,9 @@
 
 | Error / symptom | Root cause | Fix | Lesson |
 |-----------------|------------|-----|--------|
-| `systeminfo \| findstr /B /C:"OS Name" ...` returned blank | Windows UI language is Japanese; `systeminfo` labels are not English (`OS Name`, etc.) | Use `wsl --version` Windows line, or filter Japanese strings / run `systeminfo` unfiltered | Always account for locale when scraping command output |
+| `systeminfo \| findstr /B /C:"OS Name" ...` returned blank | Windows UI language is Japanese; `systeminfo` labels are not English | Use `wsl --version` Windows line, or Japanese labels / unfiltered `systeminfo` | Account for locale when scraping output |
+| `\\wsl$\Ubuntu-24.04\` → `command not found` in bash | Windows UNC/path syntax is not a Linux command | Use Linux paths (`cd ~`, `ls /home/shrestha`) or browse `\\wsl$\Ubuntu-24.04\` from **Windows Explorer / PowerShell** | Shell language must match the environment |
+| Prompt starts in `/mnt/c/WINDOWS/System32` | WSL inherited the Windows working directory from PowerShell | `cd ~` to go to Linux home (`/home/shrestha`) | Prefer Linux filesystem for Docker project work |
 
 ---
 
@@ -117,6 +136,6 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 2 — Install Ubuntu 24.04 LTS.**
+**Assignment 01, Step 3 — Essential Linux commands.**
 
-Do not install Docker until Steps 2–3 are verified and Step 4 is unlocked in chat.
+Do not install Docker until Step 3 is verified and Step 4 is unlocked in chat.
