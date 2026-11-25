@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 3 — Essential Linux commands |
+| **Active step** | Step 3 — Essential Linux commands (finish remaining commands) |
 | **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | From Ubuntu home (`cd ~`), run the Step 3 command block and paste full output |
+| **Next action** | Run the short remaining command block (`ls -la /`, env echoes, `os-release`), paste output; then Step 4 unlocks |
 
 ---
 
@@ -31,7 +31,7 @@
 |------|-------|--------|
 | 1 | Inspect Windows and WSL configuration | `completed` |
 | 2 | Install Ubuntu 24.04 LTS | `completed` |
-| 3 | Essential Linux commands | `needs_output` |
+| 3 | Essential Linux commands | `in_progress` |
 | 4 | Prepare Ubuntu for Docker Engine | `not_started` |
 | 5 | Install Docker Engine | `not_started` |
 | 6 | Verify Docker service and version | `not_started` |
@@ -62,6 +62,18 @@
 | First shell cwd | `/mnt/c/WINDOWS/System32` (Windows mount — not Linux home) |
 | Reboot required | No (install completed in-session) |
 
+### Step 3 findings (partial)
+
+| Check | Result |
+|-------|--------|
+| Checkpoint (apt vs random `.sh`) | **Passed** — understood trusted repos vs arbitrary script execution; `update` ≠ install/upgrade |
+| `cd ~` / `pwd` | `/home/shrestha` |
+| `ls -la ~` | Dotfiles present (`.bashrc`, `.profile`, `.cache`, …); no project files yet |
+| `df -h /` | ~1007G WSL virtual disk, ~1.3G used |
+| `ip -br addr` | `lo` + `eth0` UP (`172.20.19.205/20`) |
+| PID 1 | `/sbin/init` |
+| Still needed | `ls -la /`, `echo USER/HOME/SHELL`, `echo PATH`, `cat /etc/os-release \| head -5` |
+
 ### Topics covered in Assignment 01
 
 | Topic area | Items | Status |
@@ -85,7 +97,11 @@
 | `wsl -d Ubuntu-24.04` | PowerShell | Launch Ubuntu | practiced |
 | `cat /etc/os-release` | Ubuntu | Show distro identity | practiced |
 | `uname -a` | Ubuntu | Kernel / arch | practiced |
-| `whoami` / `pwd` | Ubuntu | Current user / directory | practiced |
+| `whoami` / `pwd` / `cd ~` | Ubuntu | User / directory navigation | practiced |
+| `ls` / `ls -la` | Ubuntu | List files (flags belong with the command) | practiced |
+| `df -h /` | Ubuntu | Disk usage | practiced |
+| `ip -br addr` | Ubuntu | Interface addresses | practiced |
+| `ps -p 1 -o pid,cmd` | Ubuntu | Inspect PID 1 | practiced |
 
 *(More commands added as each step is completed.)*
 
@@ -97,6 +113,7 @@
 |-----|-------------|--------|
 | A01-S1 | Inspect WSL / Windows (no installs) | Success — clean slate, Ubuntu-24.04 available |
 | A01-S2 | Install Ubuntu 24.04 LTS + verify | Success — user `shrestha`, noble 24.04.5 |
+| A01-S3 | Essential Linux lab | In progress — home/nav/net/PID1 done; env + `/` listing pending |
 
 ---
 
@@ -107,6 +124,8 @@
 | `systeminfo \| findstr /B /C:"OS Name" ...` returned blank | Windows UI language is Japanese; `systeminfo` labels are not English | Use `wsl --version` Windows line, or Japanese labels / unfiltered `systeminfo` | Account for locale when scraping output |
 | `\\wsl$\Ubuntu-24.04\` → `command not found` in bash | Windows UNC/path syntax is not a Linux command | Use Linux paths (`cd ~`, `ls /home/shrestha`) or browse `\\wsl$\Ubuntu-24.04\` from **Windows Explorer / PowerShell** | Shell language must match the environment |
 | Prompt starts in `/mnt/c/WINDOWS/System32` | WSL inherited the Windows working directory from PowerShell | `cd ~` to go to Linux home (`/home/shrestha`) | Prefer Linux filesystem for Docker project work |
+| `-la: command not found` | Typed flags without the `ls` command | Use `ls -la` (command first, then options) | Options are not commands |
+| `echo ...` printed literal `...` | Ellipsis in the guide meant “fill in the real echo lines,” not to type three dots | Use the full `echo "USER=$USER ..."` lines | Copy the exact command, not the placeholder |
 
 ---
 
@@ -136,6 +155,6 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 3 — Essential Linux commands.**
+**Assignment 01, Step 3 — finish remaining Linux commands**, then Step 4 (Docker apt repo prep) unlocks.
 
-Do not install Docker until Step 3 is verified and Step 4 is unlocked in chat.
+Do not install Docker until Step 3 is fully verified and Step 4 is unlocked in chat.
