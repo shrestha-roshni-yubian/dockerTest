@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 6 — Verify Docker service and version |
-| **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | Run `systemctl status docker`, `sudo docker version`, `sudo docker info`; paste full outputs |
+| **Active step** | Step 7 — Hello World (inspect remaining) → then Step 8 quiz |
+| **Mode** | EXPLAIN + IMPLEMENT + QUIZ |
+| **Next action** | Run `sudo docker ps -a` and `sudo docker images`; answer checkpoints; then Assignment 01 quiz |
 
 ---
 
@@ -34,8 +34,8 @@
 | 3 | Essential Linux commands | `completed` |
 | 4 | Prepare Ubuntu for Docker Engine | `completed` |
 | 5 | Install Docker Engine | `completed` |
-| 6 | Verify Docker service and version | `needs_output` |
-| 7 | Run first Hello World container | `not_started` |
+| 6 | Verify Docker service and version | `completed` |
+| 7 | Run first Hello World container | `in_progress` |
 | 8 | Checkpoint quiz | `not_started` |
 
 ### Step 1 findings (verified)
@@ -94,6 +94,22 @@
 | CLI version | `Docker version 29.10.1, build c48360f` (`docker --version`) |
 | Install trigger line seen | `Processing triggers for libc-bin` (install finished) |
 
+### Step 6 findings (verified functionally)
+
+| Check | Result |
+|-------|--------|
+| Formal `systemctl` / `docker version` / `docker info` paste | Not provided separately |
+| Daemon proof | **`sudo docker run hello-world` succeeded** — requires live `dockerd`, API socket, pull, create, start |
+| Note | Prefer still knowing `systemctl status docker` for workplace troubleshooting |
+
+### Step 7 findings (partial)
+
+| Check | Result |
+|-------|--------|
+| `sudo docker run hello-world` | **Success** — Hello from Docker!; pulled from Docker Hub (amd64) |
+| Flow demonstrated | Client → daemon → pull image → create container → run → stream logs → exit |
+| Still needed | `sudo docker ps -a`, `sudo docker images`, container-running checkpoint |
+
 ### Topics covered in Assignment 01
 
 | Topic area | Items | Status |
@@ -129,6 +145,7 @@
 | `apt-cache policy docker-ce` | Ubuntu | Show install candidate and origin | practiced |
 | `sudo apt install docker-ce ...` | Ubuntu | Install Engine + CLI + containerd + plugins | practiced |
 | `docker --version` | Ubuntu | CLI-only version string (does not prove daemon is up) | practiced |
+| `sudo docker run hello-world` | Ubuntu | End-to-end Engine test (pull + run + exit) | practiced |
 
 *(More commands added as each step is completed.)*
 
@@ -144,6 +161,7 @@
 | A01-S4A | Inspect for Docker conflicts / arch / codename | Success — clean amd64 noble, no Docker yet |
 | A01-S4B | Add Docker official apt repo + GPG key | Success — `docker-ce` candidate from `download.docker.com` |
 | A01-S5 | Install Docker Engine packages | Success — CLI reports 29.10.1 |
+| A01-S6/S7 | Daemon + first container (`hello-world`) | Success — pull/run/message; inspect commands pending |
 
 ---
 
@@ -186,4 +204,4 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 6 — Verify Docker daemon** (`systemctl` + `docker version` Client/Server + `docker info`).
+**Finish Assignment 01 Step 7 inspect + Step 8 quiz**, then unlock Assignment 02 (Nginx + Windows browser).
