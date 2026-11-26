@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 4 — Prepare Ubuntu for Docker Engine (4A done; await GPG answer + approve 4B) |
+| **Active step** | Step 5 — Install Docker Engine packages |
 | **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | Reply with GPG checkpoint answer and `I approve Step 4B`, then run the official Docker apt repo setup and paste `apt-cache policy docker-ce` |
+| **Next action** | After approval, install `docker-ce` stack from official repo; paste install success lines + `command -v docker` |
 
 ---
 
@@ -32,8 +32,8 @@
 | 1 | Inspect Windows and WSL configuration | `completed` |
 | 2 | Install Ubuntu 24.04 LTS | `completed` |
 | 3 | Essential Linux commands | `completed` |
-| 4 | Prepare Ubuntu for Docker Engine | `in_progress` |
-| 5 | Install Docker Engine | `not_started` |
+| 4 | Prepare Ubuntu for Docker Engine | `completed` |
+| 5 | Install Docker Engine | `needs_output` |
 | 6 | Verify Docker service and version | `not_started` |
 | 7 | Run first Hello World container | `not_started` |
 | 8 | Checkpoint quiz | `not_started` |
@@ -74,16 +74,17 @@
 | PID 1 | `/sbin/init` |
 | `PATH` | Linux bins + WSL interop appending many Windows `/mnt/c/...` paths |
 
-### Step 4 findings (partial — 4A inspect)
+### Step 4 findings (verified)
 
 | Check | Result |
 |-------|--------|
 | Conflicting packages (`docker.io`, `containerd`, `runc`, …) | **None** |
-| `docker` binary | Not present |
-| Architecture | `amd64` |
-| Ubuntu codename | `noble` (correct for Docker Ubuntu 24.04 repo) |
-| Checkpoint (GPG key purpose) | Awaiting answer |
-| Step 4B (add Docker apt repo) | Awaiting explicit approval |
+| Architecture / codename | `amd64` / `noble` |
+| Checkpoint (GPG key purpose) | **Passed** — package authenticity; detect tampering from unauthorized sources |
+| Docker apt source | `/etc/apt/sources.list.d/docker.sources` → `download.docker.com` `noble/stable` |
+| GPG key | `/etc/apt/keyrings/docker.asc` |
+| `apt-cache policy docker-ce` | Candidate `5:29.10.1-1~ubuntu.24.04~noble` from Docker stable; Installed: none |
+| Note | `ca-certificates` rehash warning during upgrade — non-blocking |
 
 ### Topics covered in Assignment 01
 
@@ -114,6 +115,10 @@
 | `df -h /` | Ubuntu | Disk usage | practiced |
 | `ip -br addr` | Ubuntu | Interface addresses | practiced |
 | `ps -p 1 -o pid,cmd` | Ubuntu | Inspect PID 1 | practiced |
+| `sudo apt update` | Ubuntu | Refresh package indexes | practiced |
+| `sudo apt install ca-certificates curl` | Ubuntu | TLS + download tools for apt/key fetch | practiced |
+| `curl` + apt keyrings / `docker.sources` | Ubuntu | Trust Docker’s official repository | practiced |
+| `apt-cache policy docker-ce` | Ubuntu | Show install candidate and origin | practiced |
 
 *(More commands added as each step is completed.)*
 
@@ -127,6 +132,7 @@
 | A01-S2 | Install Ubuntu 24.04 LTS + verify | Success — user `shrestha`, noble 24.04.5 |
 | A01-S3 | Essential Linux lab | Success — filesystem, env, network, PID 1 |
 | A01-S4A | Inspect for Docker conflicts / arch / codename | Success — clean amd64 noble, no Docker yet |
+| A01-S4B | Add Docker official apt repo + GPG key | Success — `docker-ce` candidate from `download.docker.com` |
 
 ---
 
@@ -139,6 +145,7 @@
 | Prompt starts in `/mnt/c/WINDOWS/System32` | WSL inherited the Windows working directory from PowerShell | `cd ~` to go to Linux home (`/home/shrestha`) | Prefer Linux filesystem for Docker project work |
 | `-la: command not found` | Typed flags without the `ls` command | Use `ls -la` (command first, then options) | Options are not commands |
 | `echo ...` printed literal `...` | Ellipsis in the guide meant “fill in the real echo lines,” not to type three dots | Use the full `echo "USER=$USER ..."` lines | Copy the exact command, not the placeholder |
+| `rehash: warning: skipping ca-certificates.crt...` during `ca-certificates` upgrade | Harmless message while refreshing the cert store | Usually ignore if apt finishes successfully | Not every warning is a failure |
 
 ---
 
@@ -168,6 +175,6 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 4B — Add Docker official apt repository** (after GPG checkpoint + approval).
+**Assignment 01, Step 5 — Install Docker Engine packages** (after approval).
 
-Do not install `docker-ce` packages until Step 4 is verified and Step 5 is unlocked.
+Do not run a full `apt upgrade` of all 98 packages unless separately approved — install only the Docker stack for now.
