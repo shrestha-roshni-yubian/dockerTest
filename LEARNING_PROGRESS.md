@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 4 — Prepare Ubuntu for Docker Engine |
+| **Active step** | Step 4 — Prepare Ubuntu for Docker Engine (4A done; await GPG answer + approve 4B) |
 | **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | Run Step 4A inspect commands; after mentor review + your approval, run Step 4B (Docker apt repo setup) |
+| **Next action** | Reply with GPG checkpoint answer and `I approve Step 4B`, then run the official Docker apt repo setup and paste `apt-cache policy docker-ce` |
 
 ---
 
@@ -32,7 +32,7 @@
 | 1 | Inspect Windows and WSL configuration | `completed` |
 | 2 | Install Ubuntu 24.04 LTS | `completed` |
 | 3 | Essential Linux commands | `completed` |
-| 4 | Prepare Ubuntu for Docker Engine | `needs_output` |
+| 4 | Prepare Ubuntu for Docker Engine | `in_progress` |
 | 5 | Install Docker Engine | `not_started` |
 | 6 | Verify Docker service and version | `not_started` |
 | 7 | Run first Hello World container | `not_started` |
@@ -73,6 +73,17 @@
 | `ip -br addr` | `lo` + `eth0` UP (`172.20.19.205/20`) |
 | PID 1 | `/sbin/init` |
 | `PATH` | Linux bins + WSL interop appending many Windows `/mnt/c/...` paths |
+
+### Step 4 findings (partial — 4A inspect)
+
+| Check | Result |
+|-------|--------|
+| Conflicting packages (`docker.io`, `containerd`, `runc`, …) | **None** |
+| `docker` binary | Not present |
+| Architecture | `amd64` |
+| Ubuntu codename | `noble` (correct for Docker Ubuntu 24.04 repo) |
+| Checkpoint (GPG key purpose) | Awaiting answer |
+| Step 4B (add Docker apt repo) | Awaiting explicit approval |
 
 ### Topics covered in Assignment 01
 
@@ -115,6 +126,7 @@
 | A01-S1 | Inspect WSL / Windows (no installs) | Success — clean slate, Ubuntu-24.04 available |
 | A01-S2 | Install Ubuntu 24.04 LTS + verify | Success — user `shrestha`, noble 24.04.5 |
 | A01-S3 | Essential Linux lab | Success — filesystem, env, network, PID 1 |
+| A01-S4A | Inspect for Docker conflicts / arch / codename | Success — clean amd64 noble, no Docker yet |
 
 ---
 
@@ -156,6 +168,6 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 4 — Prepare Ubuntu for Docker Engine** (official apt repository).
+**Assignment 01, Step 4B — Add Docker official apt repository** (after GPG checkpoint + approval).
 
 Do not install `docker-ce` packages until Step 4 is verified and Step 5 is unlocked.
