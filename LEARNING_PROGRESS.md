@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 5 — Install Docker Engine packages |
+| **Active step** | Step 6 — Verify Docker service and version |
 | **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | After approval, install `docker-ce` stack from official repo; paste install success lines + `command -v docker` |
+| **Next action** | Run `systemctl status docker`, `sudo docker version`, `sudo docker info`; paste full outputs |
 
 ---
 
@@ -33,8 +33,8 @@
 | 2 | Install Ubuntu 24.04 LTS | `completed` |
 | 3 | Essential Linux commands | `completed` |
 | 4 | Prepare Ubuntu for Docker Engine | `completed` |
-| 5 | Install Docker Engine | `needs_output` |
-| 6 | Verify Docker service and version | `not_started` |
+| 5 | Install Docker Engine | `completed` |
+| 6 | Verify Docker service and version | `needs_output` |
 | 7 | Run first Hello World container | `not_started` |
 | 8 | Checkpoint quiz | `not_started` |
 
@@ -86,12 +86,20 @@
 | `apt-cache policy docker-ce` | Candidate `5:29.10.1-1~ubuntu.24.04~noble` from Docker stable; Installed: none |
 | Note | `ca-certificates` rehash warning during upgrade — non-blocking |
 
+### Step 5 findings (verified)
+
+| Check | Result |
+|-------|--------|
+| Checkpoint (`dockerd` vs CLI) | **Passed** — `docker-ce` = daemon; `docker-ce-cli` = client (spelling note: process name is `dockerd`, not “dockered”) |
+| CLI version | `Docker version 29.10.1, build c48360f` (`docker --version`) |
+| Install trigger line seen | `Processing triggers for libc-bin` (install finished) |
+
 ### Topics covered in Assignment 01
 
 | Topic area | Items | Status |
 |------------|-------|--------|
 | WSL / Linux fundamentals | Windows↔WSL architecture, WSL 2 internals, Ubuntu install, filesystem, basic commands, users/permissions, sudo, apt, processes, env vars, networking basics | `in_progress` (SSH later) |
-| Docker fundamentals (intro) | What Docker is, Engine/CLI/daemon, images vs containers, first pull/run | `not_started` |
+| Docker fundamentals (intro) | What Docker is, Engine/CLI/daemon, images vs containers, first pull/run | `in_progress` |
 | Docker implementation (start) | Official Engine install on Ubuntu 24.04, service verify, hello-world | `in_progress` |
 
 ---
@@ -119,6 +127,8 @@
 | `sudo apt install ca-certificates curl` | Ubuntu | TLS + download tools for apt/key fetch | practiced |
 | `curl` + apt keyrings / `docker.sources` | Ubuntu | Trust Docker’s official repository | practiced |
 | `apt-cache policy docker-ce` | Ubuntu | Show install candidate and origin | practiced |
+| `sudo apt install docker-ce ...` | Ubuntu | Install Engine + CLI + containerd + plugins | practiced |
+| `docker --version` | Ubuntu | CLI-only version string (does not prove daemon is up) | practiced |
 
 *(More commands added as each step is completed.)*
 
@@ -133,6 +143,7 @@
 | A01-S3 | Essential Linux lab | Success — filesystem, env, network, PID 1 |
 | A01-S4A | Inspect for Docker conflicts / arch / codename | Success — clean amd64 noble, no Docker yet |
 | A01-S4B | Add Docker official apt repo + GPG key | Success — `docker-ce` candidate from `download.docker.com` |
+| A01-S5 | Install Docker Engine packages | Success — CLI reports 29.10.1 |
 
 ---
 
@@ -175,6 +186,4 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Assignment 01, Step 5 — Install Docker Engine packages** (after approval).
-
-Do not run a full `apt upgrade` of all 98 packages unless separately approved — install only the Docker stack for now.
+**Assignment 01, Step 6 — Verify Docker daemon** (`systemctl` + `docker version` Client/Server + `docker info`).
