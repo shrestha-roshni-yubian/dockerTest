@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 7 — Hello World (inspect remaining) → then Step 8 quiz |
-| **Mode** | EXPLAIN + IMPLEMENT + QUIZ |
-| **Next action** | Run `sudo docker ps -a` and `sudo docker images`; answer checkpoints; then Assignment 01 quiz |
+| **Active step** | Step 8 — Assignment 01 checkpoint quiz |
+| **Mode** | QUIZ |
+| **Next action** | Answer the 5 quiz questions in chat; on pass, Assignment 01 completes and Assignment 02 (Nginx) unlocks |
 
 ---
 
@@ -35,8 +35,8 @@
 | 4 | Prepare Ubuntu for Docker Engine | `completed` |
 | 5 | Install Docker Engine | `completed` |
 | 6 | Verify Docker service and version | `completed` |
-| 7 | Run first Hello World container | `in_progress` |
-| 8 | Checkpoint quiz | `not_started` |
+| 7 | Run first Hello World container | `completed` |
+| 8 | Checkpoint quiz | `needs_output` |
 
 ### Step 1 findings (verified)
 
@@ -94,29 +94,30 @@
 | CLI version | `Docker version 29.10.1, build c48360f` (`docker --version`) |
 | Install trigger line seen | `Processing triggers for libc-bin` (install finished) |
 
-### Step 6 findings (verified functionally)
+### Step 6 findings (verified)
 
 | Check | Result |
 |-------|--------|
-| Formal `systemctl` / `docker version` / `docker info` paste | Not provided separately |
-| Daemon proof | **`sudo docker run hello-world` succeeded** — requires live `dockerd`, API socket, pull, create, start |
-| Note | Prefer still knowing `systemctl status docker` for workplace troubleshooting |
+| `systemctl status docker` | `active (running)`; `enabled`; Main PID `dockerd` (338); socket-triggered |
+| Daemon proof | hello-world run + service status both confirm Engine is healthy |
 
-### Step 7 findings (partial)
+### Step 7 findings (verified)
 
 | Check | Result |
 |-------|--------|
-| `sudo docker run hello-world` | **Success** — Hello from Docker!; pulled from Docker Hub (amd64) |
-| Flow demonstrated | Client → daemon → pull image → create container → run → stream logs → exit |
-| Still needed | `sudo docker ps -a`, `sudo docker images`, container-running checkpoint |
+| `sudo docker run hello-world` | **Success** |
+| `sudo docker ps -a` | Three `hello-world` containers, all `Exited (0)` (e.g. `nice_hofstadter`) |
+| `sudo docker images` | `hello-world:latest` present (`1e4c05b897a7`) |
+| Checkpoint (still running?) | **Passed** — exited successfully after print; Status `Exited (0)` |
+| Checkpoint (sudo / socket) | **Passed with refinement** — access is via `/var/run/docker.sock` permissions (root/`docker` group), not “sudo = server” |
 
 ### Topics covered in Assignment 01
 
 | Topic area | Items | Status |
 |------------|-------|--------|
 | WSL / Linux fundamentals | Windows↔WSL architecture, WSL 2 internals, Ubuntu install, filesystem, basic commands, users/permissions, sudo, apt, processes, env vars, networking basics | `in_progress` (SSH later) |
-| Docker fundamentals (intro) | What Docker is, Engine/CLI/daemon, images vs containers, first pull/run | `in_progress` |
-| Docker implementation (start) | Official Engine install on Ubuntu 24.04, service verify, hello-world | `in_progress` |
+| Docker fundamentals (intro) | What Docker is, Engine/CLI/daemon, images vs containers, first pull/run | `in_progress` (quiz pending) |
+| Docker implementation (start) | Official Engine install on Ubuntu 24.04, service verify, hello-world | `in_progress` (quiz pending) |
 
 ---
 
@@ -146,6 +147,9 @@
 | `sudo apt install docker-ce ...` | Ubuntu | Install Engine + CLI + containerd + plugins | practiced |
 | `docker --version` | Ubuntu | CLI-only version string (does not prove daemon is up) | practiced |
 | `sudo docker run hello-world` | Ubuntu | End-to-end Engine test (pull + run + exit) | practiced |
+| `sudo docker ps -a` | Ubuntu | List containers including stopped | practiced |
+| `sudo docker images` | Ubuntu | List local images | practiced |
+| `sudo systemctl status docker` | Ubuntu | Confirm daemon service state | practiced |
 
 *(More commands added as each step is completed.)*
 
@@ -161,7 +165,8 @@
 | A01-S4A | Inspect for Docker conflicts / arch / codename | Success — clean amd64 noble, no Docker yet |
 | A01-S4B | Add Docker official apt repo + GPG key | Success — `docker-ce` candidate from `download.docker.com` |
 | A01-S5 | Install Docker Engine packages | Success — CLI reports 29.10.1 |
-| A01-S6/S7 | Daemon + first container (`hello-world`) | Success — pull/run/message; inspect commands pending |
+| A01-S6 | Verify `docker.service` | Success — `active (running)`, `dockerd` PID 338 |
+| A01-S7 | Hello World + inspect | Success — 3 exited containers, image cached |
 
 ---
 
@@ -204,4 +209,6 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ## Next assignment
 
-**Finish Assignment 01 Step 7 inspect + Step 8 quiz**, then unlock Assignment 02 (Nginx + Windows browser).
+**Assignment 01 Step 8 quiz** — answer in chat. On pass: mark Assignment 01 complete and unlock Assignment 02 (Nginx + Windows browser).
+
+Do not remove the exited `hello-world` containers unless you explicitly approve cleanup later.
