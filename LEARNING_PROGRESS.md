@@ -21,7 +21,7 @@
 | **Active assignment** | Assignment 01 — Foundation |
 | **Active step** | Step 8 — Assignment 01 checkpoint quiz |
 | **Mode** | QUIZ |
-| **Next action** | Answer the 5 quiz questions in chat; on pass, Assignment 01 completes and Assignment 02 (Nginx) unlocks |
+| **Next action** | Finish quiz Q2–Q5 (Q1 accepted with mentor refinement) |
 
 ---
 
@@ -36,7 +36,7 @@
 | 5 | Install Docker Engine | `completed` |
 | 6 | Verify Docker service and version | `completed` |
 | 7 | Run first Hello World container | `completed` |
-| 8 | Checkpoint quiz | `needs_output` |
+| 8 | Checkpoint quiz | `in_progress` |
 
 ### Step 1 findings (verified)
 
@@ -110,6 +110,16 @@
 | `sudo docker images` | `hello-world:latest` present (`1e4c05b897a7`) |
 | Checkpoint (still running?) | **Passed** — exited successfully after print; Status `Exited (0)` |
 | Checkpoint (sudo / socket) | **Passed with refinement** — access is via `/var/run/docker.sock` permissions (root/`docker` group), not “sudo = server” |
+
+### Step 8 quiz (partial)
+
+| Q | Status | Notes |
+|---|--------|-------|
+| 1 Architecture path | **Accepted** | Core idea correct; refined: WSL 2 = lightweight VM + Linux kernel; Ubuntu = distro userspace; Docker Engine (`dockerd`) runs inside Ubuntu and runs containers |
+| 2 Image vs container | Pending |
+| 3 dockerd + CLI path | Pending |
+| 4 Why Engine-in-WSL | Pending |
+| 5 Destructive without approval | Pending |
 
 ### Topics covered in Assignment 01
 
