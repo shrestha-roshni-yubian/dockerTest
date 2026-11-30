@@ -1,0 +1,12 @@
+# 日本語ドキュメント（別PCでも同じ環境）
+
+このフォルダは、**コンテナ環境を別のPCへ移す方法**と、**どのPCでも同じように動かす方法**をまとめたものです。
+
+## 読む順番
+
+1. [同じ環境で動かす考え方](same-environment-across-pcs.md) — なぜ Docker が必要か
+2. [PCセットアップ共通手順](pc-setup-checklist.md) — Windows 11 + WSL2 + Ubuntu 24.04 + Docker Engine
+3. [移行・共有の方法比較](migration-methods.md) — Git / イメージ転送 / レジストリ
+4. [検証ラボ（portable-demo）](../../labs/portable-demo/README.ja.md) — 実際に別PCで同じ Web を起動する
+
+学習進度: [LEARNING_PROGRESS.md](../../LEARNING_PROGRESS.md)

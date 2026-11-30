@@ -1,0 +1,11 @@
+# Portable demo: same Nginx page on any PC with Docker Engine + Compose.
+# Pin the image tag so different PCs pull the same version.
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: portable-demo-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    restart: unless-stopped

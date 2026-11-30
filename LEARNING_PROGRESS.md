@@ -18,10 +18,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Active assignment** | Assignment 01 — Foundation |
-| **Active step** | Step 8 — Assignment 01 checkpoint quiz |
-| **Mode** | QUIZ |
-| **Next action** | Finish quiz Q2–Q5 (Q1 accepted with mentor refinement) |
+| **Active assignment** | Portability track（別PCでも同じ環境）— Assignment 01 Step 8 quiz は一時保留 |
+| **Active step** | portable-demo を PC-A で起動し、手順書どおり検証 |
+| **Mode** | EXPLAIN + IMPLEMENT |
+| **Next action** | 日本語ドキュメントを読む → `labs/portable-demo` で `sudo docker compose up -d`（承認後）→ 出力を貼る |
 
 ---
 
@@ -36,7 +36,7 @@
 | 5 | Install Docker Engine | `completed` |
 | 6 | Verify Docker service and version | `completed` |
 | 7 | Run first Hello World container | `completed` |
-| 8 | Checkpoint quiz | `in_progress` |
+| 8 | Checkpoint quiz | `paused`（Q1 done; Q2–Q5 later） |
 
 ### Step 1 findings (verified)
 
@@ -217,8 +217,20 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 
 ---
 
+## Side track — 別PCでも同じ環境
+
+| Item | Status |
+|------|--------|
+| 日本語ドキュメント `docs/ja/` | 追加済み |
+| ラボ `labs/portable-demo` | 追加済み — PC-A 検証待ち |
+| Assignment 01 Step 8 quiz | 保留中 |
+
+---
+
 ## Next assignment
 
-**Assignment 01 Step 8 quiz** — answer in chat. On pass: mark Assignment 01 complete and unlock Assignment 02 (Nginx + Windows browser).
+**Portability:** [docs/ja/README.md](docs/ja/README.md) を読み、[labs/portable-demo/README.ja.md](labs/portable-demo/README.ja.md) の PC-A 手順を実行して結果を貼る。
+
+Assignment 01 の残りクイズ（Q2–Q5）と Assignment 02 は、この検証の区切り後に再開可能。
 
 Do not remove the exited `hello-world` containers unless you explicitly approve cleanup later.
