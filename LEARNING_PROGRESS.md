@@ -19,9 +19,9 @@
 | Field | Value |
 |-------|-------|
 | **Active assignment** | Portability track（別PCでも同じ環境）— Assignment 01 Step 8 quiz は一時保留 |
-| **Active step** | portable-demo を PC-A で起動し、手順書どおり検証 |
-| **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | 日本語ドキュメントを読む → `labs/portable-demo` で `sudo docker compose up -d`（承認後）→ 出力を貼る |
+| **Active step** | PC-A portable-demo **verified** — optional localhost fix / PC-B later / resume quiz |
+| **Mode** | REVIEW + NEXT |
+| **Next action** | Choose: (1) fix Windows `localhost:8080` via `wsl --shutdown`, (2) stop the lab, (3) resume Assignment 01 quiz Q2–Q5, or (4) try PC-B when available |
 
 ---
 
@@ -222,15 +222,34 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 | Item | Status |
 |------|--------|
 | 日本語ドキュメント `docs/ja/` | 追加済み |
-| ラボ `labs/portable-demo` | 追加済み — PC-A 検証待ち |
+| ラボ `labs/portable-demo` | PC-A **completed** |
 | Assignment 01 Step 8 quiz | 保留中 |
+
+### PC-A verification (2026-12-07 Asia/Tokyo)
+
+| Check | Result |
+|-------|--------|
+| Repo location | `~/dockerTest` (Linux home; cloned with HTTPS + PAT) |
+| Compose | `Docker Compose version v5.8.0` |
+| Image / bind | `nginx:1.27-alpine`, `./html` mounted `:ro`, host `8080` → container `80` |
+| Listen | `0.0.0.0:8080` via `docker-proxy` |
+| Ubuntu curl | `HTTP/1.1 200 OK` (`Server: nginx/1.27.5`) |
+| Windows browser | `http://localhost:8080` → connection refused (−102) |
+| Windows via WSL IP | `http://172.20.19.205:8080` → **portable-demo** page OK |
+| Finding | Container healthy; Windows↔WSL localhost forwarding was broken; WSL eth IP works |
+
+**Lesson locked:** the portable unit is Git + pinned Compose recipe, not a running container. Same recipe on another PC should show the same page.
 
 ---
 
 ## Next assignment
 
-**Portability:** [docs/ja/README.md](docs/ja/README.md) を読み、[labs/portable-demo/README.ja.md](labs/portable-demo/README.ja.md) の PC-A 手順を実行して結果を貼る。
+**Options now:**
+1. Optional — repair Windows `localhost` access (`wsl --shutdown`, then `sudo docker compose up -d` again).
+2. Optional — stop the lab: `sudo docker compose stop` in `~/dockerTest/labs/portable-demo`.
+3. Resume Assignment 01 Step 8 quiz (Q2–Q5).
+4. Later — repeat the lab on PC-B using [docs/ja/pc-setup-checklist.md](docs/ja/pc-setup-checklist.md).
 
-Assignment 01 の残りクイズ（Q2–Q5）と Assignment 02 は、この検証の区切り後に再開可能。
+Assignment 02 stays locked until the quiz passes.
 
 Do not remove the exited `hello-world` containers unless you explicitly approve cleanup later.
