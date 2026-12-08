@@ -18,10 +18,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Active assignment** | Portability track（別PCでも同じ環境）— Assignment 01 Step 8 quiz は一時保留 |
-| **Active step** | PC-A portable-demo **verified** — optional localhost fix / PC-B later / resume quiz |
+| **Active assignment** | Portability track — PC-A + same-PC PC-B simulation **completed**; Assignment 01 Step 8 quiz は一時保留 |
+| **Active step** | Portability side track done (same-PC simulation approved) |
 | **Mode** | REVIEW + NEXT |
-| **Next action** | Choose: (1) fix Windows `localhost:8080` via `wsl --shutdown`, (2) stop the lab, (3) resume Assignment 01 quiz Q2–Q5, or (4) try PC-B when available |
+| **Next action** | Resume Assignment 01 quiz Q2–Q5 (unlocks Assignment 02), or optional localhost fix / real second PC later |
 
 ---
 
@@ -223,6 +223,7 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 |------|--------|
 | 日本語ドキュメント `docs/ja/` | 追加済み |
 | ラボ `labs/portable-demo` | PC-A **completed** |
+| Same-PC PC-B simulation | **completed / approved** |
 | Assignment 01 Step 8 quiz | 保留中 |
 
 ### PC-A verification (2026-12-07 Asia/Tokyo)
@@ -238,18 +239,32 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 | Windows via WSL IP | `http://172.20.19.205:8080` → **portable-demo** page OK |
 | Finding | Container healthy; Windows↔WSL localhost forwarding was broken; WSL eth IP works |
 
-**Lesson locked:** the portable unit is Git + pinned Compose recipe, not a running container. Same recipe on another PC should show the same page.
+### Same-PC PC-B simulation (2026-12-08 Asia/Tokyo) — approved
+
+| Check | Result |
+|-------|--------|
+| PC-B clone | `~/dockerTest-pcb` (second Git clone = “other PC” workspace) |
+| PC-B curl | `HTTP/1.1 200 OK` (`nginx/1.27.5`, Content-Length 1557) at ~12:07 JST |
+| Switch back | `sudo docker compose down` in pcb → `up -d` in `~/dockerTest` |
+| Result | Container/network recreated from the same Compose recipe |
+
+**Approved for learning:** two folders on one PC stand in for two PCs. What must travel is Git + Compose, not a running container.
+
+**Limits of this simulation (honest):** same WSL, same Docker Engine, image may already be cached. A real second PC still needs WSL/Ubuntu/Docker install first.
+
+**Note:** `wsl --shutdown` must be run in **Windows PowerShell**, not inside Ubuntu (`wsl` is not an apt package there).
+
+**Lesson locked:** the portable unit is Git + pinned Compose recipe, not a running container.
 
 ---
 
 ## Next assignment
 
-**Options now:**
-1. Optional — repair Windows `localhost` access (`wsl --shutdown`, then `sudo docker compose up -d` again).
-2. Optional — stop the lab: `sudo docker compose stop` in `~/dockerTest/labs/portable-demo`.
-3. Resume Assignment 01 Step 8 quiz (Q2–Q5).
-4. Later — repeat the lab on PC-B using [docs/ja/pc-setup-checklist.md](docs/ja/pc-setup-checklist.md).
+**Recommended:** resume Assignment 01 Step 8 quiz (Q2–Q5) to unlock Assignment 02.
 
-Assignment 02 stays locked until the quiz passes.
+**Optional:**
+1. Repair Windows `localhost` from PowerShell: `wsl --shutdown`, then restart the lab.
+2. Stop the lab: `sudo docker compose stop` in `~/dockerTest/labs/portable-demo`.
+3. Later — real second PC using [docs/ja/pc-setup-checklist.md](docs/ja/pc-setup-checklist.md).
 
 Do not remove the exited `hello-world` containers unless you explicitly approve cleanup later.
