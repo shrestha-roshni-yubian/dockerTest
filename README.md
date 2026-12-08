@@ -14,6 +14,13 @@ Prefer **Docker Engine inside Ubuntu on WSL 2**. Do not install Docker Desktop u
 
 **[docs/from-zero-to-portable-demo.md](docs/from-zero-to-portable-demo.md)** — English start-to-finish guide with real commands, Git/PAT steps, troubleshooting, and screenshots from this learning history (WSL → Docker Engine → portable-demo PC-A / same-PC PC-B).
 
+### Excel learning logs (Commands & Results)
+
+| File | Contents |
+|------|----------|
+| [docs/spreadsheets/Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) | English — sheets: `C&R`, **`checkpoint`**, `screenshot`, `notes` |
+| [docs/spreadsheets/Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) | Japanese — sheets: `コマンドと結果`, `スクリーンショットとメモ`, `メモ` (**no checkpoint sheet**) |
+
 ---
 
 ## 別PCでも同じ環境（日本語・優先）

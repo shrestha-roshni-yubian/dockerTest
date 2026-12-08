@@ -25,6 +25,7 @@ Related docs:
 - Assignment 01 detail: [assignment-01.md](assignment-01.md)
 - Progress log: [LEARNING_PROGRESS.md](../LEARNING_PROGRESS.md)
 - Lab: [labs/portable-demo/README.ja.md](../labs/portable-demo/README.ja.md)
+- Excel logs: [spreadsheets/Docker-learning-EN.xlsx](spreadsheets/Docker-learning-EN.xlsx) (includes `checkpoint`) / [spreadsheets/Docker-learning-JA.xlsx](spreadsheets/Docker-learning-JA.xlsx) (no checkpoint)
 
 ---
 

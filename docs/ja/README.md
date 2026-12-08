@@ -12,4 +12,8 @@
 英語の通し手順（スクリーンショット付き・Git 含む）:  
 [from-zero-to-portable-demo.md](../from-zero-to-portable-demo.md)
 
+Excel 学習ログ:
+- 日本語: [Docker-learning-JA.xlsx](../spreadsheets/Docker-learning-JA.xlsx)（checkpoint シートなし）
+- 英語: [Docker-learning-EN.xlsx](../spreadsheets/Docker-learning-EN.xlsx)（`checkpoint` シートあり）
+
 学習進度: [LEARNING_PROGRESS.md](../../LEARNING_PROGRESS.md)
