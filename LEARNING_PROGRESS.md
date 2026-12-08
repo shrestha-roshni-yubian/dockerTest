@@ -224,6 +224,7 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 | 日本語ドキュメント `docs/ja/` | 追加済み |
 | ラボ `labs/portable-demo` | PC-A **completed** |
 | Same-PC PC-B simulation | **completed / approved** |
+| Full English walkthrough | [docs/from-zero-to-portable-demo.md](docs/from-zero-to-portable-demo.md) + screenshots |
 | Assignment 01 Step 8 quiz | 保留中 |
 
 ### PC-A verification (2026-12-07 Asia/Tokyo)

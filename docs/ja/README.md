@@ -9,4 +9,7 @@
 3. [移行・共有の方法比較](migration-methods.md) — Git / イメージ転送 / レジストリ
 4. [検証ラボ（portable-demo）](../../labs/portable-demo/README.ja.md) — 実際に別PCで同じ Web を起動する
 
+英語の通し手順（スクリーンショット付き・Git 含む）:  
+[from-zero-to-portable-demo.md](../from-zero-to-portable-demo.md)
+
 学習進度: [LEARNING_PROGRESS.md](../../LEARNING_PROGRESS.md)
