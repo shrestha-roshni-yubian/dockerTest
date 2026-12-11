@@ -8,6 +8,9 @@
 
 このラボは移行方法①（Git + Compose）の実践です。
 
+通し手順（英語・スクリーンショット / Git PAT 含む）:  
+[docs/from-zero-to-portable-demo.md](../../docs/from-zero-to-portable-demo.md)
+
 ---
 
 ## 事前条件（各PC）

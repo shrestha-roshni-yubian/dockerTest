@@ -18,10 +18,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Active assignment** | Portability track（別PCでも同じ環境）— Assignment 01 Step 8 quiz は一時保留 |
-| **Active step** | portable-demo を PC-A で起動し、手順書どおり検証 |
-| **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | 日本語ドキュメントを読む → `labs/portable-demo` で `sudo docker compose up -d`（承認後）→ 出力を貼る |
+| **Active assignment** | Goal B dual-environment **completed** (Linux Engine + Windows Docker Desktop) |
+| **Active step** | Portability / dual-env track done |
+| **Mode** | REVIEW + NEXT |
+| **Next action** | Resume Assignment 01 quiz Q2–Q5 (unlocks Assignment 02) |
 
 ---
 
@@ -222,15 +222,63 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 | Item | Status |
 |------|--------|
 | 日本語ドキュメント `docs/ja/` | 追加済み |
-| ラボ `labs/portable-demo` | 追加済み — PC-A 検証待ち |
+| ラボ `labs/portable-demo` | PC-A **completed** |
+| Same-PC PC-B simulation | **completed / approved** (recipe only; not Windows-vs-Linux) |
+| Full English walkthrough | [docs/from-zero-to-portable-demo.md](docs/from-zero-to-portable-demo.md) + screenshots |
+| Excel logs | [Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) (with checkpoint) / [Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) (no checkpoint) |
+| Windows vs Linux Docker methods | [docs/docker-on-windows-and-linux.md](docs/docker-on-windows-and-linux.md) / [docs/ja/docker-on-windows-and-linux.md](docs/ja/docker-on-windows-and-linux.md) |
+| Linux Engine environment | **verified** (Goal B Check 1) |
+| Windows Docker Desktop environment | **verified** (Goal B Check 2) |
 | Assignment 01 Step 8 quiz | 保留中 |
+
+### Goal B verification (2026-12-11 Asia/Tokyo)
+
+| Side | Evidence |
+|------|----------|
+| Linux Engine | Ubuntu: `sudo docker compose up -d` → `curl -I http://127.0.0.1:8080` → `200` / `nginx/1.27.5` → `sudo docker compose down` → empty `sudo docker ps` |
+| Windows Desktop | PowerShell: `docker compose up -d` → `docker ps` shows `portable-demo-web` / `nginx:1.27-alpine` → `curl.exe -I` → `200` / `nginx/1.27.5` → `docker compose down` → empty `docker ps` |
+| Separation | Linux side stopped before Windows side started |
+| Note | Ubuntu `docker ps` without sudo → permission denied on `/var/run/docker.sock` (expected for Engine) |
+
+### PC-A verification (2026-12-07 Asia/Tokyo)
+
+| Check | Result |
+|-------|--------|
+| Repo location | `~/dockerTest` (Linux home; cloned with HTTPS + PAT) |
+| Compose | `Docker Compose version v5.8.0` |
+| Image / bind | `nginx:1.27-alpine`, `./html` mounted `:ro`, host `8080` → container `80` |
+| Listen | `0.0.0.0:8080` via `docker-proxy` |
+| Ubuntu curl | `HTTP/1.1 200 OK` (`Server: nginx/1.27.5`) |
+| Windows browser | `http://localhost:8080` → connection refused (−102) |
+| Windows via WSL IP | `http://172.20.19.205:8080` → **portable-demo** page OK |
+| Finding | Container healthy; Windows↔WSL localhost forwarding was broken; WSL eth IP works |
+
+### Same-PC PC-B simulation (2026-12-08 Asia/Tokyo) — approved
+
+| Check | Result |
+|-------|--------|
+| PC-B clone | `~/dockerTest-pcb` (second Git clone = “other PC” workspace) |
+| PC-B curl | `HTTP/1.1 200 OK` (`nginx/1.27.5`, Content-Length 1557) at ~12:07 JST |
+| Switch back | `sudo docker compose down` in pcb → `up -d` in `~/dockerTest` |
+| Result | Container/network recreated from the same Compose recipe |
+
+**Approved for learning:** two folders on one PC stand in for two PCs. What must travel is Git + Compose, not a running container.
+
+**Limits of this simulation (honest):** same WSL, same Docker Engine, image may already be cached. A real second PC still needs WSL/Ubuntu/Docker install first.
+
+**Note:** `wsl --shutdown` must be run in **Windows PowerShell**, not inside Ubuntu (`wsl` is not an apt package there).
+
+**Lesson locked:** the portable unit is Git + pinned Compose recipe, not a running container.
 
 ---
 
 ## Next assignment
 
-**Portability:** [docs/ja/README.md](docs/ja/README.md) を読み、[labs/portable-demo/README.ja.md](labs/portable-demo/README.ja.md) の PC-A 手順を実行して結果を貼る。
+**Recommended:** resume Assignment 01 Step 8 quiz (Q2–Q5) to unlock Assignment 02.
 
-Assignment 01 の残りクイズ（Q2–Q5）と Assignment 02 は、この検証の区切り後に再開可能。
+**Optional:**
+1. Repair Windows `localhost` from PowerShell: `wsl --shutdown`, then restart the lab.
+2. Stop the lab: `sudo docker compose stop` in `~/dockerTest/labs/portable-demo`.
+3. Later — real second PC using [docs/ja/pc-setup-checklist.md](docs/ja/pc-setup-checklist.md).
 
 Do not remove the exited `hello-world` containers unless you explicitly approve cleanup later.
