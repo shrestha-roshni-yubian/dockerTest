@@ -21,6 +21,13 @@ Prefer **Docker Engine inside Ubuntu on WSL 2**. Do not install Docker Desktop u
 | [docs/spreadsheets/Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) | English — sheets: `C&R`, **`checkpoint`**, `screenshot`, `notes` |
 | [docs/spreadsheets/Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) | Japanese — sheets: `コマンドと結果`, `スクリーンショットとメモ`, `メモ` (**no checkpoint sheet**) |
 
+### Two Docker environments (Windows vs Linux)
+
+Same-folder tests are **not** Windows-vs-Linux. Use these guides for real dual-environment verification:
+
+- English: [docs/docker-on-windows-and-linux.md](docs/docker-on-windows-and-linux.md)
+- Japanese: [docs/ja/docker-on-windows-and-linux.md](docs/ja/docker-on-windows-and-linux.md)
+
 ---
 
 ## 別PCでも同じ環境（日本語・優先）

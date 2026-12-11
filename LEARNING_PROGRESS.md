@@ -18,10 +18,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Active assignment** | Portability track — PC-A + same-PC PC-B simulation **completed**; Assignment 01 Step 8 quiz は一時保留 |
-| **Active step** | Portability side track done (same-PC simulation approved) |
-| **Mode** | REVIEW + NEXT |
-| **Next action** | Resume Assignment 01 quiz Q2–Q5 (unlocks Assignment 02), or optional localhost fix / real second PC later |
+| **Active assignment** | True dual-environment track: Linux Engine vs Windows Docker Desktop |
+| **Active step** | Linux Engine already verified; Windows Desktop pending approval/install |
+| **Mode** | EXPLAIN + IMPLEMENT |
+| **Next action** | Read docs/docker-on-windows-and-linux.md → reply `approve docker desktop install` → run portable-demo from PowerShell |
 
 ---
 
@@ -223,9 +223,12 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 |------|--------|
 | 日本語ドキュメント `docs/ja/` | 追加済み |
 | ラボ `labs/portable-demo` | PC-A **completed** |
-| Same-PC PC-B simulation | **completed / approved** |
+| Same-PC PC-B simulation | **completed / approved** (recipe only; not Windows-vs-Linux) |
 | Full English walkthrough | [docs/from-zero-to-portable-demo.md](docs/from-zero-to-portable-demo.md) + screenshots |
 | Excel logs | [Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) (with checkpoint) / [Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) (no checkpoint) |
+| Windows vs Linux Docker methods | [docs/docker-on-windows-and-linux.md](docs/docker-on-windows-and-linux.md) / [docs/ja/docker-on-windows-and-linux.md](docs/ja/docker-on-windows-and-linux.md) |
+| Linux Engine environment | **verified** |
+| Windows Docker Desktop environment | `needs_output` — Desktop install requires approval |
 | Assignment 01 Step 8 quiz | 保留中 |
 
 ### PC-A verification (2026-12-07 Asia/Tokyo)
