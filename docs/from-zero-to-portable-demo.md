@@ -420,6 +420,7 @@ Limits of same-PC simulation:
 - Same WSL and same Docker Engine
 - Image may already be cached (no second pull)
 - A real second PC still needs WSL + Ubuntu + Docker Engine installed first ([pc-setup-checklist.md](ja/pc-setup-checklist.md))
+- This is **not** Windows-Docker vs Linux-Docker. For that, see [docker-on-windows-and-linux.md](docker-on-windows-and-linux.md).
 
 ---
 
