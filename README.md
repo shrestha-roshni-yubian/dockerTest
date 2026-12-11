@@ -18,8 +18,8 @@ Prefer **Docker Engine inside Ubuntu on WSL 2**. Do not install Docker Desktop u
 
 | File | Contents |
 |------|----------|
-| [docs/spreadsheets/Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) | English — sheets: `C&R`, **`checkpoint`**, `screenshot`, `notes` |
-| [docs/spreadsheets/Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) | Japanese — sheets: `コマンドと結果`, `スクリーンショットとメモ`, `メモ` (**no checkpoint sheet**) |
+| [docs/spreadsheets/Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) | English — `C&R`, **`Environment Diagram`**, `checkpoint`, `screenshot`, `notes` |
+| [docs/spreadsheets/Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) | Japanese — `コマンドと結果`, **`環境図`**, `スクリーンショットとメモ`, `メモ` (**no checkpoint**) |
 
 ### Two Docker environments (Windows vs Linux)
 
