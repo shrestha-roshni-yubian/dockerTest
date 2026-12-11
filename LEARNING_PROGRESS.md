@@ -18,10 +18,10 @@
 
 | Field | Value |
 |-------|-------|
-| **Active assignment** | True dual-environment track: Linux Engine vs Windows Docker Desktop |
-| **Active step** | Linux Engine already verified; Windows Desktop pending approval/install |
-| **Mode** | EXPLAIN + IMPLEMENT |
-| **Next action** | Read docs/docker-on-windows-and-linux.md → reply `approve docker desktop install` → run portable-demo from PowerShell |
+| **Active assignment** | Goal B dual-environment **completed** (Linux Engine + Windows Docker Desktop) |
+| **Active step** | Portability / dual-env track done |
+| **Mode** | REVIEW + NEXT |
+| **Next action** | Resume Assignment 01 quiz Q2–Q5 (unlocks Assignment 02) |
 
 ---
 
@@ -227,9 +227,18 @@ See [docs/curriculum.md](docs/curriculum.md) for the full roadmap.
 | Full English walkthrough | [docs/from-zero-to-portable-demo.md](docs/from-zero-to-portable-demo.md) + screenshots |
 | Excel logs | [Docker-learning-EN.xlsx](docs/spreadsheets/Docker-learning-EN.xlsx) (with checkpoint) / [Docker-learning-JA.xlsx](docs/spreadsheets/Docker-learning-JA.xlsx) (no checkpoint) |
 | Windows vs Linux Docker methods | [docs/docker-on-windows-and-linux.md](docs/docker-on-windows-and-linux.md) / [docs/ja/docker-on-windows-and-linux.md](docs/ja/docker-on-windows-and-linux.md) |
-| Linux Engine environment | **verified** |
-| Windows Docker Desktop environment | `needs_output` — Desktop install requires approval |
+| Linux Engine environment | **verified** (Goal B Check 1) |
+| Windows Docker Desktop environment | **verified** (Goal B Check 2) |
 | Assignment 01 Step 8 quiz | 保留中 |
+
+### Goal B verification (2026-12-11 Asia/Tokyo)
+
+| Side | Evidence |
+|------|----------|
+| Linux Engine | Ubuntu: `sudo docker compose up -d` → `curl -I http://127.0.0.1:8080` → `200` / `nginx/1.27.5` → `sudo docker compose down` → empty `sudo docker ps` |
+| Windows Desktop | PowerShell: `docker compose up -d` → `docker ps` shows `portable-demo-web` / `nginx:1.27-alpine` → `curl.exe -I` → `200` / `nginx/1.27.5` → `docker compose down` → empty `docker ps` |
+| Separation | Linux side stopped before Windows side started |
+| Note | Ubuntu `docker ps` without sudo → permission denied on `/var/run/docker.sock` (expected for Engine) |
 
 ### PC-A verification (2026-12-07 Asia/Tokyo)
 
